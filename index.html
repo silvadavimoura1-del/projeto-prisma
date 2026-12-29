@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISMA — Reforço Escolar e Preparatório para Vestibulares</title>
+  <meta name="description" content="Projeto Prisma: Reforço escolar em Matemática, Geometria, Ciências e Biologia para Fundamental II, Ensino Médio e Vestibulares. Vá ainda mais longe." />
+  <link rel="icon" type="image/jpeg" href="assets/logo-black.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 3D Rotating Cube Opening Animation -->
+  <div id="intro-cube-overlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-scene">
+      <div class="cube">
+        <div class="cube-face cube-front">
+          <img src="assets/logo-black.jpg" alt="Prisma Xadrez" />
+        </div>
+        <div class="cube-face cube-back">
+          <img src="assets/logo-red.jpg" alt="Prisma Xadrez" />
+        </div>
+        <div class="cube-face cube-right">
+          <img src="assets/logo-black.jpg" alt="Prisma Xadrez" />
+        </div>
+        <div class="cube-face cube-left">
+          <img src="assets/logo-red.jpg" alt="Prisma Xadrez" />
+        </div>
+        <div class="cube-face cube-top">
+          <div class="cube-text-face">
+            <span>PRISMA</span>
+            <small>VÁ AINDA MAIS LONGE</small>
+          </div>
+        </div>
+        <div class="cube-face cube-bottom">
+          <div class="cube-text-face">
+            <span>EXATAS &amp; BIO</span>
+            <small>UESB</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-brand-caption">
+      <span class="intro-title">PRISMA</span>
+      <span class="intro-slogan">Vá ainda mais longe</span>
+    </div>
+    <button id="skip-intro-btn" class="skip-intro-btn" type="button">Pular abertura &rarr;</button>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#apresentacao" class="brand-lockup" data-nav="apresentacao">
+        <img id="header-logo-img" src="assets/logo-black.jpg" alt="Logo Prisma" class="brand-logo" />
+        <div class="brand-text">
+          <span id="header-brand-name" class="brand-name">PRISMA</span>
+          <span id="header-brand-slogan" class="brand-slogan">Vá ainda mais longe</span>
+        </div>
+      </a>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-page="apresentacao" type="button">Apresentação</button>
+        <button class="nav-link" data-page="conteudos" type="button">Conteúdos por Série</button>
+        <button class="nav-link" data-page="matricula" type="button">Matrícula &amp; Agendamento</button>
+        <button class="nav-link nav-admin-btn" data-page="admin" type="button">Administração</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== PAGE 1: APRESENTAÇÃO & MONITORES ==================== -->
+    <section id="page-apresentacao" class="page-section active">
+      <!-- Hero Banner -->
+      <div class="hero-band">
+        <div class="science-decorations" aria-hidden="true">
+          <span class="sci-sym sym-1">&pi; &approx; 3,1415</span>
+          <span class="sci-sym sym-2">&Delta; = b&sup2; - 4ac</span>
+          <span class="sci-sym sym-3">&sum; f(x)</span>
+          <span class="sci-sym sym-4">DNA &bull; ATP</span>
+          <span class="sci-sym sym-5">&int; dx</span>
+          <span class="sci-sym sym-6">a&sup2; + b&sup2; = c&sup2;</span>
+          <svg class="sci-svg svg-dna" viewBox="0 0 120 260" fill="none">
+            <path d="M20 10 C100 50, 20 90, 100 130 C20 170, 100 210, 20 250" stroke="currentColor" stroke-width="2" />
+            <path d="M100 10 C20 50, 100 90, 20 130 C100 170, 20 210, 100 250" stroke="currentColor" stroke-width="2" />
+            <line x1="35" y1="30" x2="85" y2="30" stroke="currentColor" stroke-width="1.5" />
+            <line x1="35" y1="70" x2="85" y2="70" stroke="currentColor" stroke-width="1.5" />
+            <line x1="35" y1="110" x2="85" y2="110" stroke="currentColor" stroke-width="1.5" />
+            <line x1="35" y1="150" x2="85" y2="150" stroke="currentColor" stroke-width="1.5" />
+            <line x1="35" y1="190" x2="85" y2="190" stroke="currentColor" stroke-width="1.5" />
+            <line x1="35" y1="230" x2="85" y2="230" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <svg class="sci-svg svg-prism" viewBox="0 0 160 160" fill="none">
+            <polygon points="80,12 148,132 12,132" stroke="currentColor" stroke-width="2" />
+            <line x1="80" y1="12" x2="80" y2="132" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
+            <circle cx="80" cy="92" r="26" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker" id="hero-kicker-text">REFORÇO ESCOLAR &amp; PREPARATÓRIO PARA VESTIBULARES</p>
+            <h1 id="hero-title-text">Domine Exatas e Biologia. <span class="text-red">Vá ainda mais longe.</span></h1>
+            <p id="hero-desc-text" class="hero-subtitle">
+              Acompanhamento personalizado em Matemática, Geometria, Ciências e Biologia para estudantes do
+              <strong>Ensino Fundamental II (6º ao 9º ano)</strong>, <strong>Ensino Médio (1ª à 3ª série)</strong> e <strong>Vestibulares</strong>.
+              Planos por mensalidade ou hora-aula com agendamento direto pelo site.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-go-page="matricula" type="button">Fazer Matrícula / Agendar Aula</button>
+              <button class="btn btn-outline-light" data-go-page="conteudos" type="button">Explorar Conteúdos da Série</button>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong id="hero-hour-price">R$ 20,00</strong>
+                <span>por hora-aula</span>
+              </div>
+              <div class="metric-item">
+                <strong>Fund. II &amp; Médio</strong>
+                <span>Planos mensais flexíveis</span>
+              </div>
+              <div class="metric-item">
+                <strong>WhatsApp Direto</strong>
+                <span>Confirmação automática</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-emblem-card">
+            <div class="emblem-frame">
+              <img id="hero-emblem-img" src="assets/logo-red.jpg" alt="Peça de xadrez Prisma" />
+            </div>
+            <div class="emblem-caption">
+              <span class="emblem-tag">PROJETO PRISMA</span>
+              <p id="hero-emblem-quote">&ldquo;Estratégia de xadrez aplicada aos estudos: cada movimento conta para a sua aprovação.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitors Presentation -->
+      <div class="section-light">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">EQUIPE DE MONITORES</span>
+              <h2>Quem acompanha a sua evolução</h2>
+            </div>
+            <p class="section-lead">Monitores universitários da UESB dedicados ao reforço escolar, listas de exercícios e preparação para vestibulares.</p>
+          </div>
+
+          <div id="monitors-grid" class="monitors-grid">
+            <!-- Rendered dynamically from state -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Plans & Pricing Overview -->
+      <div class="section-dark">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow text-red">PLANOS &amp; VALORES CLAROS</span>
+              <h2>Escolha entre Mensalidade ou Hora-Aula</h2>
+            </div>
+            <p class="section-lead text-muted-light">
+              Após os 3 primeiros meses de mensalidade, o valor passa para a tarifa fixa definitiva (sem alterações, exceto em reajuste anual definido pela coordenação).
+            </p>
+          </div>
+
+          <div id="pricing-overview-grid" class="pricing-grid">
+            <!-- Rendered dynamically from state -->
+          </div>
+
+          <div class="cta-strip">
+            <div>
+              <h3>Pronto para começar ou agendar sua próxima aula?</h3>
+              <p>O cadastro é guiado passo a passo conforme a sua escolha e já gera o resumo direto para o WhatsApp.</p>
+            </div>
+            <button class="btn btn-primary" data-go-page="matricula" type="button">Iniciar Matrícula Guiada &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: CONTEÚDOS POR SÉRIE ==================== -->
+    <section id="page-conteudos" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow text-red">BIBLIOTECA DE ESTUDOS</span>
+          <h1>Conteúdos Propostos por Série</h1>
+          <p>Acesse atividades, apostilas e livros de estudo organizados por escolaridade, vestibular e cursinho.</p>
+        </div>
+      </div>
+
+      <div class="section-light">
+        <div class="container">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="filter-serie">Série / Nível</label>
+              <select id="filter-serie">
+                <option value="todas">Todas as séries</option>
+                <option value="6º Ano (Fund. II)">6º Ano (Fund. II)</option>
+                <option value="7º Ano (Fund. II)">7º Ano (Fund. II)</option>
+                <option value="8º Ano (Fund. II)">8º Ano (Fund. II)</option>
+                <option value="9º Ano (Fund. II)">9º Ano (Fund. II)</option>
+                <option value="1ª Série (Ensino Médio)">1ª Série (Ensino Médio)</option>
+                <option value="2ª Série (Ensino Médio)">2ª Série (Ensino Médio)</option>
+                <option value="3ª Série (Ensino Médio)">3ª Série (Ensino Médio)</option>
+                <option value="Vestibular & Cursinho">Vestibular &amp; Cursinho</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-disciplina">Disciplina</label>
+              <select id="filter-disciplina">
+                <option value="todas">Todas as disciplinas</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Geometria">Geometria</option>
+                <option value="Ciências">Ciências</option>
+                <option value="Biologia">Biologia</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-tipo">Material</label>
+              <select id="filter-tipo">
+                <option value="todos">Atividades, Apostilas e Livros</option>
+                <option value="Atividade">Atividades</option>
+                <option value="Apostila">Apostilas</option>
+                <option value="Livro">Livros de Estudo</option>
+              </select>
+            </div>
+
+            <div class="filter-group filter-search">
+              <label for="filter-busca">Buscar assunto</label>
+              <input id="filter-busca" type="search" placeholder="Ex: Equações, Citologia, Geometria..." />
+            </div>
+          </div>
+
+          <div id="contents-grid" class="contents-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: MATRÍCULA & AGENDAMENTO PROGRESSIVO ==================== -->
+    <section id="page-matricula" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow text-red">MATRÍCULA &amp; AGENDAMENTO GUIADO</span>
+          <h1>Inscrição Passo a Passo</h1>
+          <p>A cada escolha, a próxima etapa é aberta automaticamente até o envio direto para o WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="section-light">
+        <div class="container wizard-layout">
+          <!-- Step Indicator -->
+          <div class="wizard-steps-bar" id="wizard-steps-bar">
+            <div class="w-step active" data-step="1"><span>1</span> Etapa Escolar</div>
+            <div class="w-step" data-step="2"><span>2</span> Disciplina</div>
+            <div class="w-step" data-step="3"><span>3</span> Plano &amp; Agenda</div>
+            <div class="w-step" data-step="4"><span>4</span> Cadastro &amp; Pix</div>
+            <div class="w-step" data-step="5"><span>5</span> WhatsApp</div>
+          </div>
+
+          <div class="wizard-body">
+            <!-- STEP 1: ETAPA ESCOLAR -->
+            <div class="wizard-panel active" id="wizard-step-1">
+              <h2>1. Qual é a etapa escolar do(a) estudante?</h2>
+              <p class="panel-desc">Selecione o nível de ensino para liberar as disciplinas e valores correspondentes.</p>
+              <div class="choice-grid two-col">
+                <button type="button" class="choice-card" data-select-etapa="Fundamental II">
+                  <span class="choice-badge">6º ao 9º ano</span>
+                  <h3>Ensino Fundamental II</h3>
+                  <p>Base sólida em Matemática, Geometria e Ciências para o dia a dia escolar.</p>
+                  <span class="choice-price" id="wizard-fund-hint">Mensalidade a partir de R$ 70/mês ou R$ 20/hora</span>
+                </button>
+                <button type="button" class="choice-card" data-select-etapa="Ensino Médio">
+                  <span class="choice-badge">1ª à 3ª série &amp; Vestibular</span>
+                  <h3>Ensino Médio / Vestibular</h3>
+                  <p>Aprofundamento em Matemática, Geometria e Biologia para provas e vestibulares.</p>
+                  <span class="choice-price" id="wizard-em-hint">Mensalidade a partir de R$ 150/mês ou R$ 20/hora</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: DISCIPLINA & MODALIDADE -->
+            <div class="wizard-panel" id="wizard-step-2">
+              <div class="panel-back-row">
+                <button type="button" class="btn-back" data-wizard-back="1">&larr; Voltar para Etapa</button>
+                <span class="selected-pill" id="pill-etapa"></span>
+              </div>
+              <h2>2. Qual acompanhamento você procura?</h2>
+              <p class="panel-desc">Escolha a área de estudo. Ciências e Biologia ocorrem exclusivamente online (EAD).</p>
+
+              <div class="choice-grid two-col">
+                <button type="button" class="choice-card" data-select-disciplina="Matemática">
+                  <span class="choice-badge">Monitor: Davi Moura</span>
+                  <h3>Matemática</h3>
+                  <p>Explicações, revisão escolar e resolução de listas de exercícios.</p>
+                  <span class="choice-meta">Presencial ou Online</span>
+                </button>
+                <button type="button" class="choice-card" data-select-disciplina="Matemática + Geometria">
+                  <span class="choice-badge">Monitor: Davi Moura</span>
+                  <h3>Matemática + Geometria</h3>
+                  <p>Acompanhamento completo de Matemática com acréscimo de Geometria (+30% na mensalidade).</p>
+                  <span class="choice-meta">Presencial ou Online</span>
+                </button>
+                <button type="button" class="choice-card" data-select-disciplina="Ciências e Biologia (EAD)">
+                  <span class="choice-badge">Monitor: Gustavo Paulo</span>
+                  <h3>Ciências e Biologia (Online EAD)</h3>
+                  <p>Aulas 100% online para reforço escolar e preparação para vestibulares.</p>
+                  <span class="choice-meta">Exclusivamente Online (EAD)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: PLANO (MENSALIDADE OU HORA-AULA) + AGENDA / MESES -->
+            <div class="wizard-panel" id="wizard-step-3">
+              <div class="panel-back-row">
+                <button type="button" class="btn-back" data-wizard-back="2">&larr; Voltar para Disciplina</button>
+                <span class="selected-pill" id="pill-disciplina"></span>
+              </div>
+              <h2>3. Escolha o modelo de inscrição e agendamento</h2>
+              <p class="panel-desc">Selecione <strong>Mensalidade</strong> (escolha os meses desejados) ou <strong>Hora-Aula</strong> (escolha dias e horários).</p>
+
+              <div class="choice-grid two-col">
+                <button type="button" class="choice-card" id="btn-plan-mensalidade" data-select-modelo="Mensalidade">
+                  <span class="choice-badge">Plano Contínuo</span>
+                  <h3>Inscrição por Mensalidade</h3>
+                  <p id="desc-mensalidade-dinamica">Valores promocionais nos 3 primeiros meses e valor fixo após o 3º mês.</p>
+                  <span class="choice-price" id="price-mensalidade-dinamico">R$ 70,00</span>
+                </button>
+                <button type="button" class="choice-card" id="btn-plan-hora" data-select-modelo="Hora-Aula">
+                  <span class="choice-badge">Flexível</span>
+                  <h3>Inscrição por Hora-Aula</h3>
+                  <p>Agende os dias e horários específicos que precisa. Ideal para revisões pontuais.</p>
+                  <span class="choice-price" id="price-hora-dinamico">R$ 20,00 / hora</span>
+                </button>
+              </div>
+
+              <!-- Dynamic Sub-panel for Mensalidade -->
+              <div id="subpanel-mensalidade" class="subpanel hidden">
+                <h3>Selecione os meses que deseja cursar</h3>
+                <p class="subpanel-note" id="mensalidade-regra-nota"></p>
+                <div class="months-grid" id="months-checkboxes">
+                  <!-- Generated by JS -->
+                </div>
+                <div class="form-row two-col mt-16">
+                  <div class="field">
+                    <label for="mens-turno">Turno preferido</label>
+                    <select id="mens-turno">
+                      <option value="Manhã (08h às 10h)">Manhã (08h às 10h)</option>
+                      <option value="Tarde (14h às 16h)">Tarde (14h às 16h)</option>
+                      <option value="A combinar">Outro horário a combinar</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="mens-inicio">Data prevista de início</label>
+                    <input type="date" id="mens-inicio" />
+                  </div>
+                </div>
+                <div class="field mt-12">
+                  <label>Dias da semana desejados</label>
+                  <div class="days-chips" id="mens-dias-chips">
+                    <label class="chip-check"><input type="checkbox" value="Segunda" /> Segunda</label>
+                    <label class="chip-check"><input type="checkbox" value="Terça" /> Terça</label>
+                    <label class="chip-check"><input type="checkbox" value="Quarta" /> Quarta</label>
+                    <label class="chip-check"><input type="checkbox" value="Quinta" /> Quinta</label>
+                    <label class="chip-check"><input type="checkbox" value="Sexta" /> Sexta</label>
+                    <label class="chip-check"><input type="checkbox" value="Sábado" /> Sábado</label>
+                  </div>
+                </div>
+                <div class="step-next-bar">
+                  <button type="button" class="btn btn-primary" id="btn-next-from-mensalidade">Continuar para Cadastro &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Dynamic Sub-panel for Hora-Aula -->
+              <div id="subpanel-hora" class="subpanel hidden">
+                <h3>Agendamento de Hora-Aula (R$ 20,00/hora)</h3>
+                <p class="subpanel-note">Escolha o dia, o horário e quantas horas deseja agendar.</p>
+                <div class="form-row three-col">
+                  <div class="field">
+                    <label for="hora-data">Data da aula</label>
+                    <input type="date" id="hora-data" />
+                  </div>
+                  <div class="field">
+                    <label for="hora-horario">Horário de início</label>
+                    <select id="hora-horario">
+                      <option value="08:00">08:00</option>
+                      <option value="09:00">09:00</option>
+                      <option value="10:00">10:00</option>
+                      <option value="14:00">14:00</option>
+                      <option value="15:00">15:00</option>
+                      <option value="16:00">16:00</option>
+                      <option value="17:00">17:00</option>
+                      <option value="19:00">19:00 (Online)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="hora-duracao">Duração (horas)</label>
+                    <select id="hora-duracao">
+                      <option value="1">1 hora (R$ 20,00)</option>
+                      <option value="2" selected>2 horas (R$ 40,00)</option>
+                      <option value="3">3 horas (R$ 60,00)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field mt-12">
+                  <label>Dias recorrentes (se houver mais de um dia na semana)</label>
+                  <div class="days-chips" id="hora-dias-chips">
+                    <label class="chip-check"><input type="checkbox" value="Segunda" /> Segunda</label>
+                    <label class="chip-check"><input type="checkbox" value="Terça" /> Terça</label>
+                    <label class="chip-check"><input type="checkbox" value="Quarta" /> Quarta</label>
+                    <label class="chip-check"><input type="checkbox" value="Quinta" /> Quinta</label>
+                    <label class="chip-check"><input type="checkbox" value="Sexta" /> Sexta</label>
+                  </div>
+                </div>
+                <div class="step-next-bar">
+                  <div class="total-preview">Total estimado: <strong id="hora-total-preview">R$ 40,00</strong></div>
+                  <button type="button" class="btn btn-primary" id="btn-next-from-hora">Continuar para Cadastro &rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: CADASTRO DO ALUNO, RESPONSÁVEL & PIX -->
+            <div class="wizard-panel" id="wizard-step-4">
+              <div class="panel-back-row">
+                <button type="button" class="btn-back" data-wizard-back="3">&larr; Voltar para Plano e Agenda</button>
+                <span class="selected-pill" id="pill-modelo"></span>
+              </div>
+              <h2>4. Dados do Aluno, Responsável e Pagamento</h2>
+              <p class="panel-desc">Preencha os dados para registrar a matrícula no sistema e gerar o envio automático para o WhatsApp.</p>
+
+              <form id="enrollment-form" class="styled-form">
+                <div class="form-row two-col">
+                  <div class="field">
+                    <label for="aluno-nome">Nome completo do(a) estudante *</label>
+                    <input type="text" id="aluno-nome" required placeholder="Ex: Lucas Silva Santos" />
+                  </div>
+                  <div class="field">
+                    <label for="aluno-serie">Ano / Série *</label>
+                    <input type="text" id="aluno-serie" required placeholder="Ex: 8º ano ou 2ª série" />
+                  </div>
+                </div>
+
+                <div class="form-row two-col">
+                  <div class="field">
+                    <label for="aluno-escola">Escola em que estuda *</label>
+                    <input type="text" id="aluno-escola" required placeholder="Nome da escola" />
+                  </div>
+                  <div class="field">
+                    <label for="resp-nome">Nome completo do responsável *</label>
+                    <input type="text" id="resp-nome" required placeholder="Nome do pai, mãe ou responsável" />
+                  </div>
+                </div>
+
+                <div class="form-row three-col">
+                  <div class="field">
+                    <label for="resp-whatsapp">WhatsApp para contato *</label>
+                    <input type="tel" id="resp-whatsapp" required placeholder="(77) 99999-9999" />
+                  </div>
+                  <div class="field">
+                    <label for="pag-forma">Forma de pagamento *</label>
+                    <select id="pag-forma">
+                      <option value="Pix">Pix</option>
+                      <option value="Dinheiro">Dinheiro</option>
+                      <option value="Outra forma a combinar">Outra forma a combinar</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="pag-melhor-dia">Melhor dia para pagamento</label>
+                    <input type="text" id="pag-melhor-dia" placeholder="Ex: Todo dia 10" />
+                  </div>
+                </div>
+
+                <!-- Teacher Pix Card -->
+                <div class="pix-info-box" id="wizard-pix-box">
+                  <div class="pix-header">
+                    <span class="pix-tag">CHAVE PIX DO PROFESSOR</span>
+                    <button type="button" class="btn-copy-pix" id="btn-copy-pix-wizard">Copiar Chave</button>
+                  </div>
+                  <div class="pix-details">
+                    <div><strong>Tipo:</strong> <span id="wiz-pix-tipo"></span></div>
+                    <div><strong>Chave:</strong> <code id="wiz-pix-chave"></code></div>
+                    <div><strong>Titular:</strong> <span id="wiz-pix-titular"></span></div>
+                  </div>
+                </div>
+
+                <div class="field mt-12">
+                  <label for="aluno-dispositivo">O estudante terá acesso a celular, tablet ou computador com internet? (para aulas online)</label>
+                  <select id="aluno-dispositivo">
+                    <option value="Sim">Sim, possui acesso com internet</option>
+                    <option value="Não / Apenas presencial">Não / Apenas presencial</option>
+                  </select>
+                </div>
+
+                <div class="field mt-12">
+                  <label for="aluno-dificuldades">Dificuldades ou conteúdos que precisa estudar</label>
+                  <textarea id="aluno-dificuldades" rows="3" placeholder="Conte-nos quais matérias ou tópicos o(a) estudante precisa reforçar..."></textarea>
+                </div>
+
+                <div class="step-next-bar">
+                  <button type="submit" class="btn btn-primary">Finalizar Cadastro e Gerar Link do WhatsApp &rarr;</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- STEP 5: CONFIRMAÇÃO & ENVIO WHATSAPP -->
+            <div class="wizard-panel" id="wizard-step-5">
+              <div class="success-banner">
+                <div class="success-icon">&#10003;</div>
+                <h2>Matrícula e Agendamento Registrados!</h2>
+                <p>O aluno já foi salvo no sistema do Prisma. Clique abaixo para enviar automaticamente todos os dados, dias/meses e valores para o WhatsApp.</p>
+              </div>
+
+              <div class="summary-card">
+                <h3>Resumo da Solicitação</h3>
+                <pre id="whatsapp-summary-preview" class="summary-pre"></pre>
+              </div>
+
+              <div class="whatsapp-actions">
+                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                  Enviar Automaticamente no WhatsApp &rarr;
+                </a>
+                <button type="button" class="btn btn-outline-dark" id="btn-copy-summary">Copiar Mensagem</button>
+                <button type="button" class="btn btn-outline-dark" id="btn-new-enrollment">Fazer Nova Matrícula</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: ÁREA DE ADMINISTRAÇÃO ==================== -->
+    <section id="page-admin" class="page-section">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow text-red">PAINEL DE GESTÃO</span>
+          <h1>Administração do Projeto Prisma</h1>
+          <p>Gerencie chamada (presenças e faltas), alunos, pagamentos, conteúdos por série, chave Pix, reajustes e edição do site.</p>
+        </div>
+      </div>
+
+      <div class="section-light">
+        <div class="container">
+          <!-- Admin Auth Gate -->
+          <div id="admin-login-box" class="admin-login-card">
+            <h2>Acesso Administrativo</h2>
+            <p>Digite a senha de administrador para editar o site, registrar chamadas e gerenciar materiais.</p>
+            <form id="admin-login-form" class="inline-auth-form">
+              <input type="password" id="admin-pin-input" placeholder="Senha (padrão: prisma2026)" required />
+              <button type="submit" class="btn btn-primary">Entrar no Painel</button>
+            </form>
+            <p class="auth-hint">Senha padrão inicial: <code>prisma2026</code> (você pode alterá-la dentro do painel).</p>
+          </div>
+
+          <!-- Admin Dashboard Content -->
+          <div id="admin-dashboard" class="hidden">
+            <div class="admin-tabs" role="tablist">
+              <button type="button" class="admin-tab active" data-admin-tab="chamada">Chamada (Presenças/Faltas)</button>
+              <button type="button" class="admin-tab" data-admin-tab="alunos">Alunos &amp; Pagamentos</button>
+              <button type="button" class="admin-tab" data-admin-tab="conteudos">Conteúdos, Apostilas e Livros</button>
+              <button type="button" class="admin-tab" data-admin-tab="pix">Chave Pix &amp; Valores</button>
+              <button type="button" class="admin-tab" data-admin-tab="editar">Editar Site &amp; Monitores</button>
+              <button type="button" class="admin-tab admin-logout" id="admin-logout-btn">Sair</button>
+            </div>
+
+            <!-- TAB 1: CHAMADA -->
+            <div class="admin-panel active" id="admin-panel-chamada">
+              <div class="admin-grid-2">
+                <div class="admin-card">
+                  <h3>Registrar Presença ou Falta</h3>
+                  <form id="attendance-form" class="styled-form">
+                    <div class="field">
+                      <label for="att-student">Aluno cadastrado *</label>
+                      <select id="att-student" required></select>
+                    </div>
+                    <div class="form-row two-col">
+                      <div class="field">
+                        <label for="att-date">Data da aula *</label>
+                        <input type="date" id="att-date" required />
+                      </div>
+                      <div class="field">
+                        <label for="att-time">Horário</label>
+                        <input type="text" id="att-time" placeholder="Ex: 08h às 10h" value="08h às 10h" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="att-status">Situação *</label>
+                      <select id="att-status">
+                        <option value="Presente">Presente</option>
+                        <option value="Falta">Falta</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="att-obs">Observação (opcional)</label>
+                      <input type="text" id="att-obs" placeholder="Ex: Entregou lista de exercícios" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Chamada</button>
+                  </form>
+                </div>
+
+                <div class="admin-card">
+                  <h3>Histórico de Chamadas</h3>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Data</th>
+                          <th>Aluno</th>
+                          <th>Horário</th>
+                          <th>Status</th>
+                          <th>Obs.</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody id="attendance-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: ALUNOS & PAGAMENTOS -->
+            <div class="admin-panel" id="admin-panel-alunos">
+              <div class="admin-card mb-24">
+                <div class="card-head-row">
+                  <h3>Alunos Cadastrados e Agendamentos</h3>
+                  <button type="button" class="btn btn-outline-dark btn-sm" id="btn-toggle-add-student">+ Adicionar Aluno Manualmente</button>
+                </div>
+
+                <form id="manual-student-form" class="styled-form hidden mt-16 p-box">
+                  <div class="form-row three-col">
+                    <div class="field"><label>Nome do aluno *</label><input type="text" id="ms-nome" required /></div>
+                    <div class="field"><label>Série/Ano *</label><input type="text" id="ms-serie" required placeholder="Ex: 9º ano" /></div>
+                    <div class="field"><label>Etapa</label><select id="ms-etapa"><option>Fundamental II</option><option>Ensino Médio</option></select></div>
+                  </div>
+                  <div class="form-row three-col">
+                    <div class="field"><label>Responsável</label><input type="text" id="ms-resp" /></div>
+                    <div class="field"><label>WhatsApp</label><input type="text" id="ms-whats" /></div>
+                    <div class="field"><label>Valor Combinado (R$)</label><input type="number" id="ms-valor" value="70" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Salvar Aluno</button>
+                </form>
+
+                <div class="table-wrap mt-16">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Aluno</th>
+                        <th>Etapa / Série</th>
+                        <th>Disciplina &amp; Modelo</th>
+                        <th>Agenda / Meses</th>
+                        <th>Valor</th>
+                        <th>WhatsApp</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="students-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="admin-card">
+                  <h3>Lançamento de Pagamento por Dia (Hora-Aula)</h3>
+                  <form id="daily-payment-form" class="styled-form">
+                    <div class="form-row two-col">
+                      <div class="field"><label>Data *</label><input type="date" id="dp-date" required /></div>
+                      <div class="field"><label>Aluno *</label><select id="dp-student" required></select></div>
+                    </div>
+                    <div class="form-row three-col">
+                      <div class="field">
+                        <label>Dia da semana</label>
+                        <select id="dp-weekday">
+                          <option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option>
+                        </select>
+                      </div>
+                      <div class="field"><label>Horas</label><input type="number" id="dp-hours" value="2" min="1" step="0.5" /></div>
+                      <div class="field"><label>Valor/hora (R$)</label><input type="number" id="dp-rate" value="20" min="1" /></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Lançar Pagamento</button>
+                  </form>
+                </div>
+
+                <div class="admin-card">
+                  <h3>Pagamentos Lançados</h3>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Data</th><th>Aluno</th><th>Dia</th><th>Horas</th><th>Total (R$)</th><th></th></tr>
+                      </thead>
+                      <tbody id="payments-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: CONTEÚDOS, APOSTILAS E LIVROS -->
+            <div class="admin-panel" id="admin-panel-conteudos">
+              <div class="admin-grid-2">
+                <div class="admin-card">
+                  <h3>Adicionar Atividade, Apostila ou Livro</h3>
+                  <form id="add-content-form" class="styled-form">
+                    <div class="field">
+                      <label for="cnt-titulo">Título do Material *</label>
+                      <input type="text" id="cnt-titulo" required placeholder="Ex: Lista de Exercícios — Equações do 2º Grau" />
+                    </div>
+                    <div class="form-row three-col">
+                      <div class="field">
+                        <label for="cnt-tipo">Tipo *</label>
+                        <select id="cnt-tipo">
+                          <option value="Atividade">Atividade</option>
+                          <option value="Apostila">Apostila</option>
+                          <option value="Livro">Livro</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="cnt-disciplina">Disciplina *</label>
+                        <select id="cnt-disciplina">
+                          <option value="Matemática">Matemática</option>
+                          <option value="Geometria">Geometria</option>
+                          <option value="Ciências">Ciências</option>
+                          <option value="Biologia">Biologia</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="cnt-serie">Série / Vestibular *</label>
+                        <select id="cnt-serie">
+                          <option value="6º Ano (Fund. II)">6º Ano (Fund. II)</option>
+                          <option value="7º Ano (Fund. II)">7º Ano (Fund. II)</option>
+                          <option value="8º Ano (Fund. II)">8º Ano (Fund. II)</option>
+                          <option value="9º Ano (Fund. II)">9º Ano (Fund. II)</option>
+                          <option value="1ª Série (Ensino Médio)">1ª Série (Ensino Médio)</option>
+                          <option value="2ª Série (Ensino Médio)">2ª Série (Ensino Médio)</option>
+                          <option value="3ª Série (Ensino Médio)">3ª Série (Ensino Médio)</option>
+                          <option value="Vestibular & Cursinho">Vestibular &amp; Cursinho</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="cnt-desc">Descrição / Orientações de estudo *</label>
+                      <textarea id="cnt-desc" rows="2" required placeholder="Resumo dos tópicos abordados..."></textarea>
+                    </div>
+                    <div class="field">
+                      <label for="cnt-link">Link do PDF / Drive (opcional)</label>
+                      <input type="url" id="cnt-link" placeholder="https://..." />
+                    </div>
+                    <button type="submit" class="btn btn-primary">+ Adicionar Material</button>
+                  </form>
+                </div>
+
+                <div class="admin-card">
+                  <h3>Materiais Publicados</h3>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Título</th><th>Série</th><th>Disciplina</th><th>Tipo</th><th></th></tr>
+                      </thead>
+                      <tbody id="admin-contents-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: CHAVE PIX & VALORES -->
+            <div class="admin-panel" id="admin-panel-pix">
+              <div class="admin-grid-2">
+                <div class="admin-card">
+                  <h3>Chave Pix do Professor</h3>
+                  <form id="pix-config-form" class="styled-form">
+                    <div class="field">
+                      <label for="cfg-pix-tipo">Tipo da Chave</label>
+                      <select id="cfg-pix-tipo">
+                        <option value="Telefone">Telefone</option>
+                        <option value="CPF">CPF</option>
+                        <option value="E-mail">E-mail</option>
+                        <option value="Chave Aleatória">Chave Aleatória</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="cfg-pix-chave">Chave Pix *</label>
+                      <input type="text" id="cfg-pix-chave" required />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-pix-titular">Nome do Titular *</label>
+                      <input type="text" id="cfg-pix-titular" required />
+                    </div>
+                    <div class="field">
+                      <label for="cfg-whatsapp">WhatsApp oficial do Prisma (somente números com DDI/DDD) *</label>
+                      <input type="text" id="cfg-whatsapp" required placeholder="5577999999999" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar Chave Pix &amp; WhatsApp</button>
+                  </form>
+                </div>
+
+                <div class="admin-card">
+                  <h3>Valores &amp; Reajuste Anual</h3>
+                  <p class="panel-desc">Após 3 meses, a mensalidade fica fixa e só muda caso você faça um reajuste anual aqui.</p>
+                  <form id="pricing-config-form" class="styled-form">
+                    <div class="form-row two-col">
+                      <div class="field"><label>Valor Hora-Aula (R$)</label><input type="number" id="cfg-hora" required /></div>
+                      <div class="field"><label>Acréscimo Geometria (%)</label><input type="number" id="cfg-geo-pct" required /></div>
+                    </div>
+                    <div class="form-row two-col">
+                      <div class="field"><label>Fund. II (3 primeiros meses - R$)</label><input type="number" id="cfg-fund-3m" required /></div>
+                      <div class="field"><label>Fund. II (Após 3 meses fixo - R$)</label><input type="number" id="cfg-fund-pos" required /></div>
+                    </div>
+                    <div class="form-row two-col">
+                      <div class="field"><label>Ens. Médio (3 primeiros meses - R$)</label><input type="number" id="cfg-em-3m" required /></div>
+                      <div class="field"><label>Ens. Médio (Após 3 meses fixo - R$)</label><input type="number" id="cfg-em-pos" required /></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Aplicar Valores / Reajuste</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: EDITAR SITE & MONITORES -->
+            <div class="admin-panel" id="admin-panel-editar">
+              <div class="admin-card mb-24">
+                <h3>Editar Apresentação do Site</h3>
+                <form id="site-text-form" class="styled-form">
+                  <div class="form-row two-col">
+                    <div class="field"><label>Nome do Projeto</label><input type="text" id="cfg-site-name" required /></div>
+                    <div class="field"><label>Slogan</label><input type="text" id="cfg-site-slogan" required /></div>
+                  </div>
+                  <div class="field"><label>Título Principal (Hero)</label><input type="text" id="cfg-hero-title" required /></div>
+                  <div class="field"><label>Texto de Apresentação</label><textarea id="cfg-hero-desc" rows="3" required></textarea></div>
+                  <div class="field"><label>Nova Senha do Painel (deixe em branco para manter)</label><input type="password" id="cfg-new-pin" placeholder="Opcional" /></div>
+                  <button type="submit" class="btn btn-primary">Salvar Textos do Site</button>
+                </form>
+              </div>
+
+              <div class="admin-card">
+                <h3>Editar Fotos e Informações dos Monitores</h3>
+                <div id="admin-monitors-editor" class="monitors-editor-grid">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-black.jpg" alt="Prisma" class="footer-logo" />
+        <div>
+          <strong>PRISMA — Reforço Escolar e Vestibulares</strong>
+          <p id="footer-slogan-text">Vá ainda mais longe</p>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="replay-intro-btn" class="btn-link-light">Rever animação do cubo</button>
+        <span class="footer-copy">&copy; 2026 Projeto Prisma</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
