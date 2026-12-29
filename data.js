@@ -4,12 +4,43 @@ window.PRISMA_DEFAULT_STATE = {
   site: {
     name: 'PRISMA',
     slogan: 'Vá ainda mais longe',
+    heroKicker: 'REFORÇO ESCOLAR & PREPARATÓRIO PARA VESTIBULARES',
     heroTitle: 'Domine Exatas e Biologia. Vá ainda mais longe.',
     heroDesc:
       'Acompanhamento personalizado em Matemática, Geometria, Ciências e Biologia para estudantes do Ensino Fundamental II (6º ao 9º ano), Ensino Médio (1ª à 3ª série) e Vestibulares. Planos por mensalidade ou hora-aula com agendamento direto pelo site.',
+    emblemQuote: '"Estratégia de xadrez aplicada aos estudos: cada movimento conta para a sua aprovação."',
+    emblemPhoto: 'assets/logo-red.jpg',
+    monitorsLead: 'Monitores universitários da UESB dedicados ao reforço escolar, listas de exercícios e preparação para vestibulares.',
     whatsapp: '5577999999999',
     adminPin: 'prisma2026'
   },
+  disciplines: [
+    {
+      id: 'disc-mat',
+      name: 'Matemática',
+      monitor: 'Davi Moura',
+      desc: 'Explicações, revisão escolar e resolução de listas de exercícios.',
+      modality: 'Presencial ou Online',
+      hasGeo: false
+    },
+    {
+      id: 'disc-mat-geo',
+      name: 'Matemática + Geometria',
+      monitor: 'Davi Moura',
+      desc: 'Acompanhamento completo de Matemática com acréscimo de Geometria (+30% na mensalidade).',
+      modality: 'Presencial ou Online',
+      hasGeo: true
+    },
+    {
+      id: 'disc-bio',
+      name: 'Ciências e Biologia (EAD)',
+      monitor: 'Gustavo Paulo',
+      desc: 'Aulas 100% online para reforço escolar e preparação para vestibulares.',
+      modality: 'Exclusivamente Online (EAD)',
+      hasGeo: false
+    }
+  ],
+  horarios: ['08:00', '09:00', '10:00', '14:00', '15:00', '16:00', '17:00', '19:00 (Online)'],
   pix: {
     tipo: 'Telefone',
     chave: '(77) 99999-9999',

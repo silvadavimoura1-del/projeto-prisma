@@ -103,6 +103,10 @@
     document.getElementById('header-brand-name').textContent = state.site.name;
     document.getElementById('header-brand-slogan').textContent = state.site.slogan;
     document.getElementById('footer-slogan-text').textContent = state.site.slogan;
+    document.getElementById('hero-kicker-text').textContent = state.site.heroKicker;
+    document.getElementById('hero-emblem-quote').textContent = state.site.emblemQuote;
+    document.getElementById('hero-emblem-img').src = state.site.emblemPhoto || 'assets/logo-red.jpg';
+    document.getElementById('monitors-lead-text').textContent = state.site.monitorsLead;
 
     const titleEl = document.getElementById('hero-title-text');
     const slogan = state.site.slogan;
@@ -267,7 +271,8 @@
   function getSelectedMonthlyPrices() {
     const p = state.pricing;
     const isEM = wizard.etapa === 'Ensino Médio';
-    const hasGeo = wizard.disciplina.includes('Geometria');
+    const discObj = state.disciplines.find((d) => d.name === wizard.disciplina);
+    const hasGeo = discObj ? discObj.hasGeo : wizard.disciplina.includes('Geometria');
     if (isEM) {
       return {
         first3: p.em3m,
@@ -278,6 +283,44 @@
       first3: hasGeo ? calcWithGeo(p.fund3m, p.geoPct) : p.fund3m,
       after3: hasGeo ? calcWithGeo(p.fundPos, p.geoPct) : p.fundPos
     };
+  }
+
+  function renderWizardDisciplines() {
+    const grid = document.getElementById('wizard-disciplines-grid');
+    grid.innerHTML = state.disciplines
+      .map(
+        (d) => `
+        <button type="button" class="choice-card" data-select-disciplina="${d.name}">
+          <span class="choice-badge">Monitor: ${d.monitor}</span>
+          <h3>${d.name}</h3>
+          <p>${d.desc}</p>
+          <span class="choice-meta">${d.modality}</span>
+        </button>`
+      )
+      .join('');
+
+    grid.querySelectorAll('[data-select-disciplina]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        wizard.disciplina = btn.dataset.selectDisciplina;
+        document.getElementById('pill-disciplina').textContent = `${wizard.etapa} • ${wizard.disciplina}`;
+
+        const prices = getSelectedMonthlyPrices();
+        document.getElementById('price-mensalidade-dinamico').textContent =
+          `${formatBRL(prices.first3)}/mês (3 primeiros meses) • ${formatBRL(prices.after3)}/mês (após 3 meses)`;
+        document.getElementById('price-hora-dinamico').textContent = `${formatBRL(state.pricing.horaAula)} / hora`;
+        document.getElementById('mensalidade-regra-nota').textContent =
+          `Nos 3 primeiros meses: ${formatBRL(prices.first3)}/mês. Depois dos 3 meses: valor fixo de ${formatBRL(prices.after3)}/mês (sem alterações, salvo reajuste anual).`;
+
+        document.getElementById('subpanel-mensalidade').classList.add('hidden');
+        document.getElementById('subpanel-hora').classList.add('hidden');
+        setWizardStep(3);
+      });
+    });
+  }
+
+  function renderWizardHorarios() {
+    const sel = document.getElementById('hora-horario');
+    sel.innerHTML = state.horarios.map((h) => `<option value="${h}">${h}</option>`).join('');
   }
 
   function renderMonthsCheckboxes() {
@@ -295,6 +338,8 @@
 
   function initWizard() {
     renderMonthsCheckboxes();
+    renderWizardDisciplines();
+    renderWizardHorarios();
     updateWizardPixDisplay();
 
     // Step 1 -> Step 2
@@ -303,25 +348,6 @@
         wizard.etapa = btn.dataset.selectEtapa;
         document.getElementById('pill-etapa').textContent = wizard.etapa;
         setWizardStep(2);
-      });
-    });
-
-    // Step 2 -> Step 3
-    document.querySelectorAll('[data-select-disciplina]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        wizard.disciplina = btn.dataset.selectDisciplina;
-        document.getElementById('pill-disciplina').textContent = `${wizard.etapa} • ${wizard.disciplina}`;
-
-        const prices = getSelectedMonthlyPrices();
-        document.getElementById('price-mensalidade-dinamico').textContent =
-          `${formatBRL(prices.first3)}/mês (3 primeiros meses) • ${formatBRL(prices.after3)}/mês (após 3 meses)`;
-        document.getElementById('price-hora-dinamico').textContent = `${formatBRL(state.pricing.horaAula)} / hora`;
-        document.getElementById('mensalidade-regra-nota').textContent =
-          `Nos 3 primeiros meses: ${formatBRL(prices.first3)}/mês. Depois dos 3 meses: valor fixo de ${formatBRL(prices.after3)}/mês (sem alterações, salvo reajuste anual).`;
-
-        document.getElementById('subpanel-mensalidade').classList.add('hidden');
-        document.getElementById('subpanel-hora').classList.add('hidden');
-        setWizardStep(3);
       });
     });
 
@@ -614,10 +640,45 @@
 
     document.getElementById('cfg-site-name').value = state.site.name;
     document.getElementById('cfg-site-slogan').value = state.site.slogan;
+    document.getElementById('cfg-hero-kicker').value = state.site.heroKicker;
     document.getElementById('cfg-hero-title').value = state.site.heroTitle;
     document.getElementById('cfg-hero-desc').value = state.site.heroDesc;
+    document.getElementById('cfg-emblem-quote').value = state.site.emblemQuote;
+    document.getElementById('cfg-monitors-lead').value = state.site.monitorsLead;
+    document.getElementById('cfg-horarios').value = state.horarios.join(', ');
 
     renderMonitorsEditor();
+    renderAdminDisciplines();
+  }
+
+  function renderAdminDisciplines() {
+    const list = document.getElementById('admin-disciplines-list');
+    list.innerHTML = state.disciplines
+      .map(
+        (d, idx) => `
+        <div class="p-box mt-12" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <strong>${d.name}</strong> <small>(${d.monitor})</small><br>
+            <small>${d.modality}${d.hasGeo ? ' • +30% Geometria' : ''}</small>
+          </div>
+          <button type="button" class="btn-delete-row" data-del-disc="${idx}">Remover</button>
+        </div>`
+      )
+      .join('');
+
+    list.querySelectorAll('[data-del-disc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.disciplines.length <= 1) {
+          showToast('Mantenha pelo menos 1 disciplina.');
+          return;
+        }
+        state.disciplines.splice(Number(btn.dataset.delDisc), 1);
+        window.savePrismaState(state);
+        renderAdminDisciplines();
+        renderWizardDisciplines();
+        showToast('Disciplina removida.');
+      });
+    });
   }
 
   function renderMonitorsEditor() {
@@ -626,7 +687,10 @@
       .map(
         (m, idx) => `
         <form class="monitor-edit-box styled-form" data-monitor-idx="${idx}">
-          <img src="${m.photo}" alt="${m.name}" class="monitor-edit-preview" />
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <img src="${m.photo}" alt="${m.name}" class="monitor-edit-preview" />
+            <button type="button" class="btn-delete-row" data-del-monitor="${idx}">Remover Monitor</button>
+          </div>
           <div class="field">
             <label>Alterar Foto (Upload)</label>
             <input type="file" accept="image/*" class="mon-photo-input" />
@@ -637,10 +701,24 @@
           </div>
           <div class="field"><label>Área / Disciplina</label><input type="text" class="mon-role" value="${m.role}" required /></div>
           <div class="field"><label>Biografia</label><textarea class="mon-bio" rows="3" required>${m.bio}</textarea></div>
-          <button type="submit" class="btn btn-primary btn-sm">Salvar Monitor</button>
+          <button type="submit" class="btn btn-primary btn-sm">Salvar Alterações</button>
         </form>`
       )
       .join('');
+
+    container.querySelectorAll('[data-del-monitor]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.monitors.length <= 1) {
+          showToast('Mantenha pelo menos 1 monitor na apresentação.');
+          return;
+        }
+        state.monitors.splice(Number(btn.dataset.delMonitor), 1);
+        window.savePrismaState(state);
+        renderMonitors();
+        renderMonitorsEditor();
+        showToast('Monitor removido da apresentação.');
+      });
+    });
 
     container.querySelectorAll('.monitor-edit-box').forEach((form) => {
       const idx = Number(form.dataset.monitorIdx);
@@ -825,19 +903,131 @@
       showToast('Valores e reajuste aplicados!');
     });
 
-    // Site Text Config
+    // Site Text Config + Emblem upload
+    let pendingEmblem = null;
+    document.getElementById('cfg-emblem-upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingEmblem = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.getElementById('site-text-form').addEventListener('submit', (e) => {
       e.preventDefault();
       state.site.name = document.getElementById('cfg-site-name').value.trim();
       state.site.slogan = document.getElementById('cfg-site-slogan').value.trim();
+      state.site.heroKicker = document.getElementById('cfg-hero-kicker').value.trim();
       state.site.heroTitle = document.getElementById('cfg-hero-title').value.trim();
       state.site.heroDesc = document.getElementById('cfg-hero-desc').value.trim();
+      state.site.emblemQuote = document.getElementById('cfg-emblem-quote').value.trim();
+      state.site.monitorsLead = document.getElementById('cfg-monitors-lead').value.trim();
+      if (pendingEmblem) {
+        state.site.emblemPhoto = pendingEmblem;
+        pendingEmblem = null;
+      }
       const newPin = document.getElementById('cfg-new-pin').value.trim();
       if (newPin) state.site.adminPin = newPin;
       window.savePrismaState(state);
       renderSiteTexts();
       document.getElementById('cfg-new-pin').value = '';
-      showToast('Textos do site atualizados!');
+      showToast('Configurações do site atualizadas!');
+    });
+
+    // Add New Monitor
+    let newMonPhoto = null;
+    document.getElementById('btn-toggle-add-monitor').addEventListener('click', () => {
+      document.getElementById('add-monitor-form').classList.toggle('hidden');
+    });
+
+    document.getElementById('new-mon-photo').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        newMonPhoto = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('add-monitor-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.monitors.push({
+        id: uid('mon'),
+        name: document.getElementById('new-mon-name').value.trim(),
+        age: Number(document.getElementById('new-mon-age').value),
+        role: document.getElementById('new-mon-role').value.trim(),
+        photo: newMonPhoto || 'assets/logo-black.jpg',
+        bio: document.getElementById('new-mon-bio').value.trim()
+      });
+      newMonPhoto = null;
+      window.savePrismaState(state);
+      e.target.reset();
+      e.target.classList.add('hidden');
+      renderMonitors();
+      renderMonitorsEditor();
+      showToast('Novo monitor adicionado à apresentação!');
+    });
+
+    // Add Discipline
+    document.getElementById('add-discipline-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.disciplines.push({
+        id: uid('disc'),
+        name: document.getElementById('new-disc-name').value.trim(),
+        monitor: document.getElementById('new-disc-monitor').value.trim(),
+        modality: document.getElementById('new-disc-modality').value.trim(),
+        hasGeo: document.getElementById('new-disc-geo').value === 'true',
+        desc: document.getElementById('new-disc-desc').value.trim()
+      });
+      window.savePrismaState(state);
+      e.target.reset();
+      renderAdminDisciplines();
+      renderWizardDisciplines();
+      showToast('Nova disciplina adicionada à matrícula!');
+    });
+
+    // Horários Config
+    document.getElementById('horarios-config-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('cfg-horarios').value;
+      const list = raw.split(',').map((s) => s.trim()).filter(Boolean);
+      if (list.length === 0) {
+        showToast('Informe pelo menos um horário.');
+        return;
+      }
+      state.horarios = list;
+      window.savePrismaState(state);
+      renderWizardHorarios();
+      showToast('Horários atualizados!');
+    });
+
+    // Export Backup & Reset
+    document.getElementById('btn-export-backup').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-prisma-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exportado!');
+    });
+
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+      state = structuredClone(window.PRISMA_DEFAULT_STATE);
+      window.savePrismaState(state);
+      renderSiteTexts();
+      renderMonitors();
+      renderPricingOverview();
+      renderContents();
+      renderWizardDisciplines();
+      renderWizardHorarios();
+      refreshAdminTables();
+      populateAdminConfigs();
+      showToast('Configurações restauradas para o padrão!');
     });
   }
 
