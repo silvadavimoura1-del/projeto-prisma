@@ -52,8 +52,26 @@ window.PRISMA_DEFAULT_STATE = {
     fund3m: 70,
     fundPos: 100,
     em3m: 150,
-    emPos: 195
+    emPos: 195,
+    vest3m: 150,
+    vestPos: 195
   },
+  adminProfiles: [
+    {
+      id: 'adm-davi',
+      name: 'Davi Moura',
+      role: 'Monitor de Matemática e Geometria',
+      username: 'davi',
+      pin: 'davi2026'
+    },
+    {
+      id: 'adm-gustavo',
+      name: 'Gustavo Paulo',
+      role: 'Monitor de Ciências e Biologia',
+      username: 'gustavo',
+      pin: 'gustavo2026'
+    }
+  ],
   monitors: [
     {
       id: 'mon-davi',
@@ -197,7 +215,10 @@ window.loadPrismaState = function () {
       ...parsed,
       site: { ...window.PRISMA_DEFAULT_STATE.site, ...(parsed.site || {}) },
       pix: { ...window.PRISMA_DEFAULT_STATE.pix, ...(parsed.pix || {}) },
-      pricing: { ...window.PRISMA_DEFAULT_STATE.pricing, ...(parsed.pricing || {}) }
+      pricing: { ...window.PRISMA_DEFAULT_STATE.pricing, ...(parsed.pricing || {}) },
+      adminProfiles: Array.isArray(parsed.adminProfiles) && parsed.adminProfiles.length
+        ? parsed.adminProfiles
+        : structuredClone(window.PRISMA_DEFAULT_STATE.adminProfiles)
     };
   } catch (e) {
     return structuredClone(window.PRISMA_DEFAULT_STATE);

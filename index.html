@@ -68,7 +68,7 @@
         <button class="nav-link active" data-page="apresentacao" type="button">Apresentação</button>
         <button class="nav-link" data-page="conteudos" type="button">Conteúdos por Série</button>
         <button class="nav-link" data-page="matricula" type="button">Matrícula &amp; Agendamento</button>
-        <button class="nav-link nav-admin-btn" data-page="admin" type="button">Administração</button>
+        <button id="nav-admin-btn" class="nav-link nav-admin-btn hidden" data-page="admin" type="button">Administração</button>
       </nav>
     </div>
   </header>
@@ -284,10 +284,16 @@
                   <span class="choice-price" id="wizard-fund-hint">Mensalidade a partir de R$ 70/mês ou R$ 20/hora</span>
                 </button>
                 <button type="button" class="choice-card" data-select-etapa="Ensino Médio">
-                  <span class="choice-badge">1ª à 3ª série &amp; Vestibular</span>
-                  <h3>Ensino Médio / Vestibular</h3>
-                  <p>Aprofundamento em Matemática, Geometria e Biologia para provas e vestibulares.</p>
+                  <span class="choice-badge">1ª à 3ª série</span>
+                  <h3>Ensino Médio</h3>
+                  <p>Aprofundamento em Matemática, Geometria e Biologia para provas escolares e vestibulares.</p>
                   <span class="choice-price" id="wizard-em-hint">Mensalidade a partir de R$ 150/mês ou R$ 20/hora</span>
+                </button>
+                <button type="button" class="choice-card" data-select-etapa="Vestibular">
+                  <span class="choice-badge">Ensino Médio Concluído</span>
+                  <h3>Preparatório para Vestibular</h3>
+                  <p>Para estudantes que já concluíram o Ensino Médio e buscam aprovação no ENEM e vestibulares. Planos exclusivos por mensalidade.</p>
+                  <span class="choice-price" id="wizard-vest-hint">Apenas Mensalidade: a partir de R$ 150/mês</span>
                 </button>
               </div>
             </div>
@@ -536,19 +542,34 @@
 
       <div class="section-light">
         <div class="container">
-          <!-- Admin Auth Gate -->
+          <!-- Admin Auth Gate (Exclusivo Monitores) -->
           <div id="admin-login-box" class="admin-login-card">
-            <h2>Acesso Administrativo</h2>
-            <p>Digite a senha de administrador para editar o site, registrar chamadas e gerenciar materiais.</p>
-            <form id="admin-login-form" class="inline-auth-form">
-              <input type="password" id="admin-pin-input" placeholder="Senha (padrão: prisma2026)" required />
-              <button type="submit" class="btn btn-primary">Entrar no Painel</button>
+            <span class="section-eyebrow text-red">ACESSO EXCLUSIVO • MONITORES</span>
+            <h2>Entrar no Perfil Administrativo</h2>
+            <p>Área restrita aos monitores autorizados do Projeto Prisma (Davi, Gustavo e equipe).</p>
+            <form id="admin-login-form" class="styled-form mt-16" style="text-align:left;">
+              <div class="field">
+                <label for="admin-profile-select">Selecione seu Perfil de Monitor</label>
+                <select id="admin-profile-select" required></select>
+              </div>
+              <div class="field">
+                <label for="admin-pin-input">Senha do Perfil</label>
+                <input type="password" id="admin-pin-input" placeholder="Digite sua senha de monitor" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Acessar Painel Exclusivo</button>
             </form>
-            <p class="auth-hint">Senha padrão inicial: <code>prisma2026</code> (você pode alterá-la dentro do painel).</p>
+            <p class="auth-hint mt-12">Perfis iniciais: <strong>Davi Moura</strong> (<code>davi2026</code>) &bull; <strong>Gustavo Paulo</strong> (<code>gustavo2026</code>)</p>
           </div>
 
           <!-- Admin Dashboard Content -->
           <div id="admin-dashboard" class="hidden">
+            <div class="p-box mb-24" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <span class="section-eyebrow" style="margin-bottom:2px;">PERFIL CONECTADO</span>
+                <strong id="admin-logged-user">Monitor</strong>
+              </div>
+              <span class="tag tag-dark">Acesso Exclusivo de Monitor</span>
+            </div>
             <div class="admin-tabs" role="tablist">
               <button type="button" class="admin-tab active" data-admin-tab="chamada">Chamada (Presenças/Faltas)</button>
               <button type="button" class="admin-tab" data-admin-tab="alunos">Alunos &amp; Pagamentos</button>
@@ -805,6 +826,10 @@
                       <div class="field"><label>Ens. Médio (3 primeiros meses - R$)</label><input type="number" id="cfg-em-3m" required /></div>
                       <div class="field"><label>Ens. Médio (Após 3 meses fixo - R$)</label><input type="number" id="cfg-em-pos" required /></div>
                     </div>
+                    <div class="form-row two-col">
+                      <div class="field"><label>Vestibular (3 primeiros meses - R$)</label><input type="number" id="cfg-vest-3m" required /></div>
+                      <div class="field"><label>Vestibular (Após 3 meses fixo - R$)</label><input type="number" id="cfg-vest-pos" required /></div>
+                    </div>
                     <button type="submit" class="btn btn-primary">Aplicar Valores / Reajuste</button>
                   </form>
                 </div>
@@ -925,6 +950,7 @@
       </div>
       <div class="footer-actions">
         <button type="button" id="replay-intro-btn" class="btn-link-light">Rever animação do cubo</button>
+        <button type="button" id="footer-monitor-adm-btn" class="btn-link-light" style="color:var(--text-muted-light);text-decoration:none;font-size:0.82rem;">Acesso Monitores</button>
         <span class="footer-copy">&copy; 2026 Projeto Prisma</span>
       </div>
     </div>

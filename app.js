@@ -164,7 +164,7 @@
 
       <article class="price-card featured">
         <div>
-          <span class="price-badge">1ª à 3ª série &amp; Vestibular</span>
+          <span class="price-badge">1ª à 3ª série</span>
           <h3>Ensino Médio</h3>
           <ul class="price-list">
             <li><span>Primeiros 3 meses</span><strong>${formatBRL(p.em3m)}/mês</strong></li>
@@ -173,6 +173,19 @@
           </ul>
         </div>
         <p class="price-footnote">Preparação focada em provas escolares, ENEM e vestibulares.</p>
+      </article>
+
+      <article class="price-card featured">
+        <div>
+          <span class="price-badge">Ensino Médio Concluído</span>
+          <h3>Preparatório Vestibular</h3>
+          <ul class="price-list">
+            <li><span>Primeiros 3 meses</span><strong>${formatBRL(p.vest3m || p.em3m)}/mês</strong></li>
+            <li><span>Após 3 meses (fixo)</span><strong>${formatBRL(p.vestPos || p.emPos)}/mês</strong></li>
+            <li><span>Modalidade</span><strong>Apenas Mensalidade</strong></li>
+          </ul>
+        </div>
+        <p class="price-footnote">Exclusivo para alunos que já concluíram o Ensino Médio.</p>
       </article>
 
       <article class="price-card">
@@ -185,12 +198,13 @@
             <li><span>Agendamento</span><strong>Dia e horário</strong></li>
           </ul>
         </div>
-        <p class="price-footnote">Escolha exatamente os dias e horários que o estudante precisa.</p>
+        <p class="price-footnote">Disponível para Fundamental II e Ensino Médio.</p>
       </article>
     `;
 
     document.getElementById('wizard-fund-hint').textContent = `Mensalidade a partir de ${formatBRL(p.fund3m)}/mês ou ${formatBRL(p.horaAula)}/hora`;
     document.getElementById('wizard-em-hint').textContent = `Mensalidade a partir de ${formatBRL(p.em3m)}/mês ou ${formatBRL(p.horaAula)}/hora`;
+    document.getElementById('wizard-vest-hint').textContent = `Apenas Mensalidade: a partir de ${formatBRL(p.vest3m || p.em3m)}/mês`;
   }
 
   // ==================== CONTEÚDOS POR SÉRIE ====================
@@ -270,6 +284,12 @@
 
   function getSelectedMonthlyPrices() {
     const p = state.pricing;
+    if (wizard.etapa === 'Vestibular') {
+      return {
+        first3: p.vest3m || p.em3m,
+        after3: p.vestPos || p.emPos
+      };
+    }
     const isEM = wizard.etapa === 'Ensino Médio';
     const discObj = state.disciplines.find((d) => d.name === wizard.disciplina);
     const hasGeo = discObj ? discObj.hasGeo : wizard.disciplina.includes('Geometria');
@@ -311,8 +331,24 @@
         document.getElementById('mensalidade-regra-nota').textContent =
           `Nos 3 primeiros meses: ${formatBRL(prices.first3)}/mês. Depois dos 3 meses: valor fixo de ${formatBRL(prices.after3)}/mês (sem alterações, salvo reajuste anual).`;
 
-        document.getElementById('subpanel-mensalidade').classList.add('hidden');
-        document.getElementById('subpanel-hora').classList.add('hidden');
+        const btnHora = document.getElementById('btn-plan-hora');
+        const btnMens = document.getElementById('btn-plan-mensalidade');
+        const subMens = document.getElementById('subpanel-mensalidade');
+        const subHora = document.getElementById('subpanel-hora');
+
+        if (wizard.etapa === 'Vestibular') {
+          btnHora.classList.add('hidden');
+          btnMens.classList.add('selected');
+          wizard.modelo = 'Mensalidade';
+          subMens.classList.remove('hidden');
+          subHora.classList.add('hidden');
+        } else {
+          btnHora.classList.remove('hidden');
+          btnMens.classList.remove('selected');
+          btnHora.classList.remove('selected');
+          subMens.classList.add('hidden');
+          subHora.classList.add('hidden');
+        }
         setWizardStep(3);
       });
     });
@@ -637,6 +673,8 @@
     document.getElementById('cfg-fund-pos').value = state.pricing.fundPos;
     document.getElementById('cfg-em-3m').value = state.pricing.em3m;
     document.getElementById('cfg-em-pos').value = state.pricing.emPos;
+    document.getElementById('cfg-vest-3m').value = state.pricing.vest3m || state.pricing.em3m;
+    document.getElementById('cfg-vest-pos').value = state.pricing.vestPos || state.pricing.emPos;
 
     document.getElementById('cfg-site-name').value = state.site.name;
     document.getElementById('cfg-site-slogan').value = state.site.slogan;
@@ -750,29 +788,56 @@
   }
 
   function initAdmin() {
+    let activeMonitorProfile = null;
     const today = new Date().toISOString().slice(0, 10);
     document.getElementById('att-date').value = today;
     document.getElementById('dp-date').value = today;
 
+    function renderAdminProfileSelect() {
+      const sel = document.getElementById('admin-profile-select');
+      sel.innerHTML = state.adminProfiles
+        .map((p) => `<option value="${p.id}">${p.name} — ${p.role}</option>`)
+        .join('');
+    }
+    renderAdminProfileSelect();
+
+    document.getElementById('footer-monitor-adm-btn').addEventListener('click', () => {
+      goToPage('admin');
+    });
+
+    if (window.location.hash === '#adm' || window.location.search.includes('adm=1')) {
+      goToPage('admin');
+    }
+
     document.getElementById('admin-login-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      const profileId = document.getElementById('admin-profile-select').value;
       const pin = document.getElementById('admin-pin-input').value;
-      if (pin === state.site.adminPin) {
+      const profile = state.adminProfiles.find((p) => p.id === profileId);
+
+      if (profile && (pin === profile.pin || pin === state.site.adminPin)) {
         adminUnlocked = true;
+        activeMonitorProfile = profile;
+        document.getElementById('admin-logged-user').textContent = `${profile.name} (${profile.role})`;
+        document.getElementById('nav-admin-btn').classList.remove('hidden');
         document.getElementById('admin-login-box').classList.add('hidden');
         document.getElementById('admin-dashboard').classList.remove('hidden');
         refreshAdminTables();
         populateAdminConfigs();
+        showToast(`Bem-vindo(a), ${profile.name}!`);
       } else {
-        showToast('Senha incorreta.');
+        showToast('Senha incorreta para este perfil de monitor.');
       }
     });
 
     document.getElementById('admin-logout-btn').addEventListener('click', () => {
       adminUnlocked = false;
+      activeMonitorProfile = null;
+      document.getElementById('nav-admin-btn').classList.add('hidden');
       document.getElementById('admin-dashboard').classList.add('hidden');
       document.getElementById('admin-login-box').classList.remove('hidden');
       document.getElementById('admin-pin-input').value = '';
+      goToPage('apresentacao');
     });
 
     document.querySelectorAll('[data-admin-tab]').forEach((tab) => {
@@ -897,6 +962,8 @@
       state.pricing.fundPos = Number(document.getElementById('cfg-fund-pos').value);
       state.pricing.em3m = Number(document.getElementById('cfg-em-3m').value);
       state.pricing.emPos = Number(document.getElementById('cfg-em-pos').value);
+      state.pricing.vest3m = Number(document.getElementById('cfg-vest-3m').value);
+      state.pricing.vestPos = Number(document.getElementById('cfg-vest-pos').value);
       window.savePrismaState(state);
       renderSiteTexts();
       renderPricingOverview();
@@ -929,7 +996,11 @@
         pendingEmblem = null;
       }
       const newPin = document.getElementById('cfg-new-pin').value.trim();
-      if (newPin) state.site.adminPin = newPin;
+      if (newPin && activeMonitorProfile) {
+        activeMonitorProfile.pin = newPin;
+      } else if (newPin) {
+        state.site.adminPin = newPin;
+      }
       window.savePrismaState(state);
       renderSiteTexts();
       document.getElementById('cfg-new-pin').value = '';
